@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EquiCloud - Premium Scientifically Tested Equine Products</title>
+  <meta name="description" content="EquiCloud delivers science-backed, premium equine bedding and forage trusted by elite racing stables worldwide. Scientifically tested horse shavings, lucerne hay, and oaten hay.">
+  <meta name="keywords" content="equine products, horse bedding, horse shavings, lucerne hay, oaten hay, equine forage, horse stable supplies, premium horse bedding">
+  <link rel="canonical" href="https://equicloudeq.com">
+
+  <meta property="og:title" content="EquiCloud - Premium Scientifically Tested Equine Products">
+  <meta property="og:description" content="Science-backed equine bedding and forage trusted by elite racing stables worldwide.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    /* --- Reset & Base --- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root{
+      --bg-1: linear-gradient(180deg, rgba(235,245,240,1) 0%, rgba(225,240,235,1) 100%);
+      --glass: rgba(255,255,255,0.34);
+      --glass-2: rgba(255,255,255,0.16);
+      --glass-3: rgba(20,80,60,0.06);
+      --accent: hsl(152, 60%, 45%);
+      --accent-light: hsl(152, 55%, 55%);
+      --primary: hsl(152, 40%, 22%);
+      --primary-dark: hsl(152, 45%, 15%);
+      --muted: hsl(152, 15%, 40%);
+      --foreground: hsl(152,20%,14%);
+      --card-shadow: 0 8px 30px rgba(20,80,60,0.12);
+      --glass-border: rgba(255,255,255,0.5);
+      --glass-border-dark: rgba(20,80,60,0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --glass-blur: 12px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #e8f5f0 0%, #d5ebe3 50%, #c8e6dc 100%);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* --- Glass Utilities --- */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(240,255,250,0.25));
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+      box-shadow: var(--card-shadow);
+    }
+    .glass-soft {
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(235,250,245,0.15));
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border-dark);
+      backdrop-filter: blur(calc(var(--glass-blur) - 4px));
+      box-shadow: 0 4px 20px rgba(20,80,60,0.08);
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      gap: .6rem;
+      align-items: center;
+      justify-content: center;
+      padding: .7rem 1.6rem;
+      font-weight: 600;
+      font-size: .95rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+      user-select: none;
+      border: 1px solid transparent;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-hero {
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(240,255,250,0.08));
+      color: var(--primary);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 6px 24px rgba(20,80,60,0.12), 0 1px 0 rgba(255,255,255,0.1) inset;
+      backdrop-filter: blur(6px);
+    }
+    .btn-hero:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 14px 40px rgba(20,80,60,0.18); }
+    .btn-premium {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: 0;
+      box-shadow: 0 10px 30px rgba(20,80,60,0.25);
+    }
+    .btn-premium:hover { box-shadow: 0 14px 40px rgba(20,80,60,0.35); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--foreground);
+      backdrop-filter: blur(6px);
+    }
+    .btn-xl { padding: 1rem 2rem; font-size: 1rem; border-radius: 14px; }
+
+    /* --- Header --- */
+    .header {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 2rem);
+      max-width: 1200px;
+      z-index: 1200;
+      transition: transform .3s ease, opacity .25s ease;
+      pointer-events: auto;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .6rem 1rem;
+      border-radius: 14px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    nav.nav {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+    }
+    @media (min-width: 768px) {
+      nav.nav { display: flex; }
+    }
+    .nav-link {
+      padding: .35rem .6rem;
+      border-radius: 8px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: .95rem;
+      transition: background .18s ease, transform .12s ease;
+    }
+    .nav-link:hover { 
+      background: rgba(255,255,255,0.6); 
+      transform: translateY(-2px); 
+    }
+
+    .mobile-menu-btn {
+      display: block;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    @media (min-width: 768px) { .mobile-menu-btn { display: none; } }
+
+    /* --- Hero --- */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 24px;
+      margin: 6rem 1rem 2rem;
+      padding: 0;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      transform-origin: center;
+    }
+    .hero-bg img {
+      width: 110%;
+      height: 110%;
+      object-fit: cover;
+      transform: translate3d(0,0,0);
+      transition: transform 12s linear;
+      filter: saturate(1.1) contrast(0.95);
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(20,60,45,0.65), rgba(15,80,60,0.45));
+      mix-blend-mode: multiply;
+      z-index: 1;
+      backdrop-filter: blur(2px) brightness(.88);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 6.5rem 1.5rem 4rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .hero-subtitle {
+      color: rgba(255,255,255,0.95);
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .9rem;
+      margin-bottom: .9rem;
+      opacity: .95;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.02;
+      color: #fff;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-title .gold {
+      background: linear-gradient(90deg, var(--accent-light), #7de3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-description {
+      color: rgba(255,255,255,0.92);
+      font-size: 1.05rem;
+      margin-bottom: 1.6rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-buttons { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+
+    /* subtle floating card to create glass foreground */
+    .hero-foreground {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 10px;
+      width: calc(100% - 4rem);
+      max-width: 1040px;
+      z-index: 3;
+      padding: 1rem;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(240,255,250,0.1));
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(14px) saturate(130%);
+      box-shadow: 0 18px 60px rgba(20,80,60,0.2);
+    }
+    .hero-foreground .meta { color: rgba(255,255,255,0.98); font-weight: 600; }
+    .hero-foreground .meta small { display:block; font-weight:400; color:rgba(255,255,255,0.88); font-size:.85rem; }
+
+    /* --- Sections common --- */
+    section { padding: 5.2rem 0; }
+    .section-header { text-align: center; max-width: 840px; margin: 0 auto 2.4rem; }
+    .section-title { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.6rem); font-weight: 700; color: var(--foreground); margin-bottom: .6rem; }
+    .section-description { color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+
+    /* --- About / Values grid (glassy cards) --- */
+    .about { margin-top: 3rem; }
+    
+    .values-grid {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media(min-width:768px) { .values-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media(min-width:1024px) { .values-grid { grid-template-columns: repeat(6, 1fr); } }
+
+    .value-card {
+      padding: 1.2rem;
+      text-align: center;
+      border-radius: 12px;
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(240,255,250,0.3));
+      border: 1px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 24px rgba(20,80,60,0.08);
+    }
+    .value-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 48px rgba(20,80,60,0.15); }
+    .value-icon { 
+      width: 56px; 
+      height: 56px; 
+      border-radius: 50%; 
+      margin: 0 auto 0.75rem; 
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      background: linear-gradient(135deg, rgba(52,168,130,0.15), rgba(52,168,130,0.08)); 
+    }
+    .value-label { font-weight: 600; color: var(--foreground); font-size: .92rem; }
+
+    /* --- Products (cards with glass) --- */
+    .products-grid {
+      display: grid;
+      gap: 1.6rem;
+    }
+    @media (min-width:768px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width:1024px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .product-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.25), rgba(240,255,250,0.15));
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform .32s cubic-bezier(.2,.9,.2,1), box-shadow .32s ease;
+      box-shadow: 0 10px 34px rgba(20,80,60,0.1);
+      backdrop-filter: blur(6px);
+      cursor: default;
+    }
+    .product-card:hover { transform: translateY(-10px); box-shadow: 0 30px 80px rgba(20,80,60,0.18); }
+    .product-image { 
+      position: relative; 
+      height: 16rem; 
+      overflow: hidden; 
+      display:block; 
+      background: linear-gradient(120deg, rgba(20,80,60,0.03), rgba(20,80,60,0.01)); 
+    }
+    .product-image img { width:100%; height:100%; object-fit: cover; transition: transform .6s ease; }
+    .product-card:hover .product-image img { transform: scale(1.06); }
+
+    .product-content { 
+      padding: 1.6rem; 
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(240,255,250,0.02)); 
+    }
+    .product-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--foreground); }
+    .product-subtitle { color: var(--muted); margin-bottom: .8rem; font-size: .95rem; }
+    .product-features { list-style: none; margin-bottom: .8rem; }
+    .product-features li { 
+      display:flex; 
+      gap:.6rem; 
+      align-items:flex-start; 
+      color: var(--primary-dark); 
+      margin-bottom:.6rem; 
+      font-size:.94rem; 
+    }
+    .product-features svg { color: var(--accent); }
+    .product-tagline { 
+      padding-top: .8rem; 
+      border-top: 1px solid rgba(20,80,60,0.08); 
+      color: var(--accent); 
+      font-style: italic; 
+      font-family: var(--font-display); 
+    }
+
+    /* clickable product image overlay */
+    .product-image .zoom-hint {
+      position: absolute;
+      right: 12px; bottom: 12px;
+      background: rgba(255,255,255,0.2);
+      padding: .4rem .6rem;
+      border-radius: 10px;
+      font-size: .85rem;
+      color: #fff;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      gap: .45rem;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* --- Science Section (dark green glass) --- */
+    .science {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(20,60,45,0.95), rgba(15,50,40,0.92));
+      padding-top: 5.8rem;
+      padding-bottom: 5.8rem;
+    }
+    .testing-grid { display: grid; gap: 1.2rem; }
+    @media(min-width:768px){ .testing-grid{ grid-template-columns: repeat(3,1fr); } }
+    .testing-card {
+      padding: 1.6rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+    }
+    .testing-card-title { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.8rem; }
+
+    .result-box { 
+      margin-top: 1.2rem; 
+      padding: 1.2rem; 
+      border-radius: 12px; 
+      background: rgba(255,255,255,0.08); 
+      border: 1px solid rgba(255,255,255,0.1); 
+      text-align:center; 
+    }
+
+    /* --- Why Us / Distribution / Contact / Footer --- */
+    .why-us { 
+      background: linear-gradient(180deg, rgba(245,255,250,0.9), rgba(235,250,245,1)); 
+    }
+    
+    .reasons-grid, .services-grid { display: grid; gap: 1.2rem; }
+    @media(min-width:768px){ .reasons-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:1024px){ .reasons-grid { grid-template-columns: repeat(3,1fr); } }
+    .reason-card { 
+      display:flex; 
+      gap: 1rem; 
+      padding: 1.1rem; 
+      border-radius: 12px; 
+      background: rgba(255,255,255,0.3); 
+      border: 1px solid rgba(255,255,255,0.2); 
+      backdrop-filter: blur(6px); 
+    }
+    .reason-icon { 
+      min-width: 52px; 
+      height: 52px; 
+      border-radius: 10px; 
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      background: linear-gradient(135deg, rgba(52,168,130,0.12), rgba(52,168,130,0.06)); 
+    }
+    .reason-icon svg { color: var(--accent); }
+
+    .contact { 
+      color: #fff; 
+      background: linear-gradient(135deg, rgba(20,60,45,0.96), rgba(15,50,38,0.94)); 
+      text-align:center; 
+    }
+    .contact-methods { 
+      display:flex; 
+      gap: 1rem; 
+      justify-content:center; 
+      align-items:center; 
+      flex-wrap:wrap; 
+      margin-bottom:1.6rem; 
+    }
+    .contact-method { 
+      display:inline-flex; 
+      gap:.6rem; 
+      align-items:center; 
+      background: rgba(255,255,255,0.08); 
+      padding:.6rem .9rem; 
+      border-radius: 10px; 
+      color: rgba(255,255,255,0.95); 
+      border: 1px solid rgba(255,255,255,0.1); 
+    }
+
+    .footer { 
+      padding: 2.2rem 0; 
+      background: linear-gradient(180deg, rgba(15,40,30,0.98), rgba(10,30,22,0.98)); 
+      color: rgba(255,255,255,0.85); 
+    }
+    .footer-content { 
+      display:flex; 
+      gap:1rem; 
+      align-items:center; 
+      justify-content:space-between; 
+      flex-wrap:wrap; 
+    }
+
+    /* --- Modal Carousel --- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(10,30,22,0.75), rgba(15,40,32,0.9));
+      padding: 2rem;
+    }
+    .modal.active { display:flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 980px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(20,50,40,0.95), rgba(15,40,32,0.92));
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 28px 80px rgba(10,40,30,0.7);
+      display: grid;
+      grid-template-columns: 1fr 360px;
+    }
+    @media(max-width: 900px){
+      .modal-card { grid-template-columns: 1fr; max-height: 86vh; }
+    }
+    .modal-media {
+      position: relative;
+      background: #000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height: 560px;
+      overflow: hidden;
+    }
+    @media(max-width:900px){ .modal-media { height: 58vh; } }
+    .modal-media img { width:100%; height:100%; object-fit: contain; transition: transform .36s ease; background: #000; }
+
+    .modal-side {
+      padding: 1.2rem;
+      display:flex;
+      flex-direction: column;
+      gap: .8rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(240,255,250,0.02));
+    }
+    .modal-side h3 { margin-top: .4rem; font-size: 1.2rem; font-family: var(--font-display); font-weight:700; color: #fff; }
+    .modal-side p { color: rgba(255,255,255,0.88); margin-bottom: .6rem; }
+    .modal-controls { display:flex; align-items:center; gap:.6rem; margin-top: .6rem; }
+    .modal-btn { 
+      background: rgba(255,255,255,0.08); 
+      color: #fff; 
+      border: 1px solid rgba(255,255,255,0.1); 
+      padding: .6rem .8rem; 
+      border-radius: 10px; 
+      cursor:pointer; 
+    }
+    .modal-close {
+      position:absolute;
+      right: 12px; top: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px; 
+      padding: .5rem; 
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor:pointer; 
+      color: #fff;
+    }
+
+    .carousel-indicators { display:flex; gap:.4rem; margin-top: .8rem; flex-wrap:wrap; }
+    .indicator {
+      width: 10px; 
+      height: 10px; 
+      border-radius: 50%; 
+      background: rgba(255,255,255,0.2); 
+      border:1px solid rgba(255,255,255,0.1); 
+      cursor:pointer;
+    }
+    .indicator.active { 
+      background: var(--accent-light); 
+      box-shadow: 0 6px 18px rgba(52,168,130,0.3); 
+    }
+
+    /* arrows */
+    .nav-arrow {
+      position:absolute; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      z-index: 12;
+      width: 56px; 
+      height: 56px; 
+      border-radius: 50%;
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      background: rgba(0,0,0,0.4); 
+      color:#fff; 
+      border:1px solid rgba(255,255,255,0.1); 
+      cursor:pointer;
+    }
+    .nav-arrow.left { left: 14px; }
+    .nav-arrow.right { right: 14px; }
+    .nav-arrow:hover { transform: translateY(-50%) scale(1.02); background: rgba(0,0,0,0.55); }
+
+    /* small helpers */
+    .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    /* simple fade-in-up animation hook */
+    .fade-in-up { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header" aria-label="Main header">
+    <div class="container">
+      <div class="header-inner glass">
+        <a href="#" class="logo">EquiCloud</a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#products" class="nav-link">Products</a>
+          <a href="#science" class="nav-link">Science</a>
+          <a href="#why-us" class="nav-link">Why Us</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#contact" class="btn btn-hero btn-xl">Enquire Now</a>
+        </nav>
+
+        <button class="mobile-menu-btn glass-soft" id="mobile-menu-btn" aria-label="Toggle menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-hidden="true" style="margin-top:0.8rem; display:none;">
+        <div class="glass-soft" style="padding:1rem; border-radius:12px;">
+          <a href="#about" class="mobile-nav-link" style="display:block; padding:.6rem 0;">About</a>
+          <a href="#products" class="mobile-nav-link" style="display:block; padding:.6rem 0;">Products</a>
+          <a href="#science" class="mobile-nav-link" style="display:block; padding:.6rem 0;">Science</a>
+          <a href="#why-us" class="mobile-nav-link" style="display:block; padding:.6rem 0;">Why Us</a>
+          <a href="#contact" class="mobile-nav-link" style="display:block; padding:.6rem 0;">Contact</a>
+          <a href="#contact" class="btn btn-premium" style="margin-top: .8rem; width: 100%; display:inline-flex; justify-content:center;">Enquire Now</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg" id="hero-bg">
+      <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=1920&q=80" alt="Premium horse in stable with quality bedding" id="hero-img">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-subtitle">Scientifically Tested Premium Equine Products</p>
+      <h1 class="hero-title">Premium Equine Products for <span class="gold">Performance & Health</span></h1>
+      <p class="hero-description">EquiCloud supplies elite racing stables and equestrian facilities globally, delivering scientifically validated bedding and forage trusted by top trainers.</p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-hero btn-xl" style="color: white;">Enquire / Order Supply</a>
+        <a href="#products" class="btn btn-ghost btn-xl" style="color: white;">View Products</a>
+      </div>
+    </div>
+
+    <div class="hero-foreground" role="region" aria-hidden="true">
+      <div class="meta">
+        <strong>Trusted by elite stables</strong>
+        <small>Scientifically validated bedding & forage • Global supply</small>
+      </div>
+      <div style="display:flex; gap:.6rem; align-items:center;">
+        <a class="btn btn-hero" href="#products" style="color: white;">View range</a>
+        <a class="btn btn-ghost" href="#science" style="color: white;">Quality testing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">About EquiCloud</h2>
+        <p class="section-description">EquiCloud delivers science-backed, precision-produced equine bedding and forage, trusted by leading performance stables worldwide. All products undergo rigorous testing to ensure a cleaner, healthier environment for horses — no matter where they are in the world.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card fade-in-up">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-4.5 4.5m0 0l-4.5 4.5m4.5-4.5v-9" /></svg>
+          </div>
+          <p class="value-label">Scientifically validated</p>
+        </div>
+
+        <div class="value-card fade-in-up">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" /></svg>
+          </div>
+          <p class="value-label">Premium & consistent</p>
+        </div>
+
+        <div class="value-card fade-in-up">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <p class="value-label">Low-dust & respiratory-safe</p>
+        </div>
+
+        <div class="value-card fade-in-up">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12.75 3.03v.568c0 .334.148.65.405.864l1.068.89c.442.369.535 1.01.216 1.49l-.51.766a2.25 2.25 0 01-1.161.886l-.143.048a1.107 1.107 0 00-.57 1.664c.369.555.169 1.307-.427 1.605L9 13.125l.423 1.059a.956.956 0 01-1.652.928l-.679-.906a1.125 1.125 0 00-1.906.172L4.5 15.75l-.612.153M12.75 3.031a9 9 0 00-8.862 12.872M12.75 3.031a9 9 0 016.69 14.036m0 0l-.177-.529A2.25 2.25 0 0017.128 15H16.5l-.324-.324a1.453 1.453 0 00-2.328.377l-.036.073a1.586 1.586 0 01-.982.816l-.99.282c-.55.157-.894.702-.8 1.267l.073.438c.08.474.49.821.97.821.846 0 1.598.542 1.865 1.345l.215.643m5.276-3.67a9.012 9.012 0 01-5.276 3.67m0 0a9 9 0 01-10.275-4.835M15.75 9c0 .896-.393 1.7-1.016 2.25" /></svg>
+          </div>
+          <p class="value-label">Sustainable sourcing</p>
+        </div>
+
+        <div class="value-card fade-in-up">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
+          </div>
+          <p class="value-label">Global supply capability</p>
+        </div>
+
+        <div class="value-card fade-in-up">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+          </div>
+          <p class="value-label">Trusted by professionals</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Our Product Range</h2>
+        <p class="section-description">Premium, scientifically validated equine bedding and forage trusted by elite racing stables worldwide.</p>
+      </div>
+
+<div class="products-grid">
+  <!-- Product 1: Shavings -->
+  <div class="product-card fade-in-up" data-images='["images/shavings_1.png"]' data-name="EquiCloud Horse Shavings">
+    <div class="product-image" role="button" tabindex="0" aria-pressed="false" aria-label="Open gallery for EquiCloud Horse Shavings">
+      <img src="images/shavings_1.png" alt="Premium horse shavings">
+      <div class="zoom-hint">View gallery</div>
+    </div>
+    <div class="product-content">
+      <h3 class="product-name">EquiCloud Horse Shavings</h3>
+      <p class="product-subtitle">100% kiln-dried pine shavings — scientifically tested and certified.</p>
+      <ul class="product-features">
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Scientifically tested by the Irish Equine Centre
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Rated among the cleanest and safest shavings ever tested
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Triple-screened & dust-extracted
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Zero pathogens & fungi detected
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          20kg compressed bales, delivered globally
+        </li>
+      </ul>
+      <p class="product-tagline">Precision in every bale. Science in every flake.</p>
+    </div>
+  </div>
+
+  <!-- Product 2: Lucerne Hay -->
+  <div class="product-card fade-in-up" data-images='["images/lucerne_1.jpg","images/lucerne_2.jpg","images/lucerne_3.jpg"]' data-name="EquiCloud Lucerne Hay">
+    <div class="product-image" role="button" tabindex="0" aria-pressed="false" aria-label="Open gallery for EquiCloud Lucerne Hay">
+      <img src="images/lucerne_1.jpg" alt="Premium lucerne hay">
+      <div class="zoom-hint">View gallery</div>
+    </div>
+    <div class="product-content">
+      <h3 class="product-name">EquiCloud Lucerne Hay</h3>
+      <p class="product-subtitle">Nutrient-rich, high-fiber forage — tested & approved before shipping.</p>
+      <ul class="product-features">
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Laboratory-tested and approved before export
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          High-protein, leafy, premium-grade
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Clean, low-dust & mould-free
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Ideal for racehorses & performance horses
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Available for global distribution
+        </li>
+      </ul>
+      <p class="product-tagline">High-performance nutrition, scientifically verified.</p>
+    </div>
+  </div>
+
+  <!-- Product 3: Oaten Hay -->
+  <div class="product-card fade-in-up" data-images='["images/oaten_hay.png","images/oaten_hay_2.jpg","images/oaten_hay_3.jpg","images/oaten_hay_4.jpg","images/oaten_hay_5.jpg"]' data-name="EquiCloud Oaten Hay">
+    <div class="product-image" role="button" tabindex="0" aria-pressed="false" aria-label="Open gallery for EquiCloud Oaten Hay">
+      <img src="images/oaten_hay.png" alt="Premium oaten hay">
+      <div class="zoom-hint">View gallery</div>
+    </div>
+    <div class="product-content">
+      <h3 class="product-name">EquiCloud Oaten Hay</h3>
+      <p class="product-subtitle">Clean, cool-energy forage — tested and specially pressed to reduce dust.</p>
+      <ul class="product-features">
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Scientifically tested for purity and safety
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Specially pressed to reduce dust levels
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Soft, consistent, highly digestible
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Ideal for daily feeding and sensitive horses
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          Distributed to stables worldwide
+        </li>
+      </ul>
+      <p class="product-tagline">Clean, cool-energy forage — engineered for respiratory comfort.</p>
+    </div>
+  </div>
+</div>
+
+  <!-- Science Section -->
+  <section class="science" id="science">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <div class="science-icon" aria-hidden="true" style="margin:0 auto 1rem; width:64px; height:64px; border-radius:50%; background: rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="color:var(--accent)"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+        </div>
+        <h2 class="section-title" style="color: white;">Scientific Testing & Quality Assurance</h2>
+        <p class="section-description" style="color: white;">Every product we supply undergoes rigorous laboratory testing to ensure the highest standards of safety and quality.</p>
+      </div>
+
+      <div class="testing-grid">
+        <div class="testing-card fade-in-up">
+          <div class="testing-card-icon" aria-hidden="true" style="margin-bottom:.8rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="color:var(--accent)"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+          </div>
+          <h3 class="testing-card-title">Shavings</h3>
+          <ul class="testing-card-list">
+            <li>Certified by the Irish Equine Centre</li>
+            <li>Zero pathogens, fungi, or harmful metals</li>
+            <li>Rated among the safest bedding materials they have tested</li>
+            <li>Significantly reduced dust</li>
+          </ul>
+        </div>
+
+        <div class="testing-card fade-in-up">
+          <div class="testing-card-icon" aria-hidden="true" style="margin-bottom:.8rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="color:var(--accent)"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5" /></svg>
+          </div>
+          <h3 class="testing-card-title">Lucerne Hay</h3>
+          <ul class="testing-card-list">
+            <li>Laboratory-tested for nutrient profile, microbial load & moisture</li>
+            <li>Approved before export</li>
+          </ul>
+        </div>
+
+        <div class="testing-card fade-in-up">
+          <div class="testing-card-icon" aria-hidden="true" style="margin-bottom:.8rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="color:var(--accent)"><path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 013.375 3.375M9 15l2.25 2.25L15 12" /></svg>
+          </div>
+          <h3 class="testing-card-title">Oaten Hay</h3>
+          <ul class="testing-card-list">
+            <li>Tested for dust, foreign matter & moisture</li>
+            <li>Special pressing reduces dust at source</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="result-box fade-in-up">
+        <p class="result-text">Result: Reliable, scientifically validated products delivered to stables around the world.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section class="why-us" id="why-us" style="background: linear-gradient(180deg, rgba(255,255,255,0.86), rgba(246,244,239,1));">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Why Trainers Choose EquiCloud</h2>
+        <p class="section-description">We've built our reputation on quality, consistency, and scientific excellence.</p>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="reason-card fade-in-up">
+          <div class="reason-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5" /></svg>
+          </div>
+          <div>
+            <h3 class="reason-title">Scientifically Validated</h3>
+            <p class="reason-description">Every product is laboratory-tested and certified for safety and quality.</p>
+          </div>
+        </div>
+
+        <div class="reason-card fade-in-up">
+          <div class="reason-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
+          </div>
+          <div>
+            <h3 class="reason-title">Global Supply & Logistics</h3>
+            <p class="reason-description">Reliable shipping and export capabilities to stables worldwide.</p>
+          </div>
+        </div>
+
+        <div class="reason-card fade-in-up">
+          <div class="reason-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" /></svg>
+          </div>
+          <div>
+            <h3 class="reason-title">Consistent Quality</h3>
+            <p class="reason-description">Precision-produced products that deliver the same excellence every shipment.</p>
+          </div>
+        </div>
+
+        <div class="reason-card fade-in-up">
+          <div class="reason-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <div>
+            <h3 class="reason-title">Proven Respiratory Safety</h3>
+            <p class="reason-description">Low-dust formulations designed to protect equine respiratory health.</p>
+          </div>
+        </div>
+
+        <div class="reason-card fade-in-up">
+          <div class="reason-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456L18 9.75zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
+          </div>
+          <div>
+            <h3 class="reason-title">Better Stable Hygiene</h3>
+            <p class="reason-description">Premium bedding that maintains cleaner, healthier stable environments.</p>
+          </div>
+        </div>
+
+        <div class="reason-card fade-in-up">
+          <div class="reason-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" /></svg>
+          </div>
+          <div>
+            <h3 class="reason-title">Trusted by Champions</h3>
+            <p class="reason-description">Chosen by leading racing stables and equestrian facilities worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Distribution -->
+  <section class="distribution">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Supply & Distribution</h2>
+        <p class="section-description">Flexible logistics solutions tailored to your stable's needs.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card fade-in-up glass-soft" style="padding:1rem;">
+          <div class="service-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg></div>
+          <p class="service-label">Global shipping & export</p>
+        </div>
+
+        <div class="service-card fade-in-up glass-soft" style="padding:1rem;">
+          <div class="service-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg></div>
+          <p class="service-label">Palletised supply for large facilities</p>
+        </div>
+
+        <div class="service-card fade-in-up glass-soft" style="padding:1rem;">
+          <div class="service-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg></div>
+          <p class="service-label">Bulk and long-term supply contracts</p>
+        </div>
+
+        <div class="service-card fade-in-up glass-soft" style="padding:1rem;">
+          <div class="service-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25m-2.25 0h3.375c.621 0 1.125.504 1.125 1.125v3.026a2.999 2.999 0 010 5.198v.901c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125v-.901a2.999 2.999 0 010-5.198V7.375c0-.621.504-1.125 1.125-1.125H12" /></svg></div>
+          <p class="service-label">Custom stable-by-stable logistics</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title" style="color: white;">Contact & Ordering</h2>
+        <p class="contact-subtitle">Let's supply your stable — anywhere in the world.</p>
+      </div>
+
+      <div class="contact-methods fade-in-up">
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="contact-method">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" /></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="tel:" class="contact-method">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+          <span>Phone</span>
+        </a>
+        <a href="mailto:info@equicloudeq.com" class="contact-method">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+          <span>info@equicloudeq.com</span>
+        </a>
+      </div>
+
+      <div class="fade-in-up">
+        <a href="mailto:info@equicloudeq.com?subject=Enquiry%20/%20Order%20Request" class="btn btn-hero btn-xl" style="color: white;">Enquire Now / Place Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <span class="footer-logo">EquiCloud</span>
+        <p class="footer-text">© 2025 EquiCloud. Premium equine products delivered globally.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal carousel (hidden until used) -->
+  <div id="gallery-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div class="modal-media" id="modal-media">
+        <button class="modal-close" id="modal-close" aria-label="Close gallery">&times;</button>
+        <button class="nav-arrow left" id="nav-left" aria-label="Previous image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <button class="nav-arrow right" id="nav-right" aria-label="Next image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" /></svg>
+        </button>
+        <img id="modal-image" src="" alt="">
+      </div>
+      <aside class="modal-side">
+        <div>
+          <h3 id="modal-title">Product</h3>
+          <p id="modal-caption" style="color:rgba(255,255,255,0.82); font-size:.95rem; margin-top:.3rem;">Gallery</p>
+        </div>
+        <div class="modal-controls" role="toolbar" aria-label="Gallery controls">
+          <button class="modal-btn" id="prev-btn" aria-label="Previous">Prev</button>
+          <button class="modal-btn" id="next-btn" aria-label="Next">Next</button>
+          <a id="enquire-now-modal" class="btn btn-premium" href="#contact" style="margin-left:auto;">Enquire</a>
+        </div>
+
+        <div style="margin-top:.6rem;">
+          <div class="carousel-indicators" id="carousel-indicators" aria-hidden="false"></div>
+        </div>
+
+        <div style="margin-top:auto; font-size:.95rem; color:rgba(255,255,255,0.78);">
+          <p style="margin-bottom:.3rem;"><strong>Tip:</strong> Use ← → keys to navigate or swipe on mobile.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // --- Header scroll behavior & mobile menu toggle ---
+    const header = document.getElementById('header');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 48) {
+        header.style.transform = 'translateX(-50%) translateY(-8px) scale(.995)';
+        header.style.opacity = '0.98';
+      } else {
+        header.style.transform = 'translateX(-50%) translateY(0) scale(1)';
+        header.style.opacity = '1';
+      }
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileNav.style.display === 'block';
+      mobileNav.style.display = isOpen ? 'none' : 'block';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // --- Fade-in intersection observer ---
+    const observerOptions = { root: null, rootMargin: '-40px', threshold: 0.06 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    // --- Hero subtle parallax on pointer move & slow zoom ---
+    const heroImg = document.getElementById('hero-img');
+    const heroBg = document.getElementById('hero-bg');
+    let heroBounds;
+    function updateHeroBounds(){ heroBounds = heroBg.getBoundingClientRect(); }
+    updateHeroBounds();
+    window.addEventListener('resize', updateHeroBounds);
+    heroBg.addEventListener('pointermove', (ev) => {
+      if(!heroBounds) updateHeroBounds();
+      const x = (ev.clientX - heroBounds.left) / heroBounds.width - 0.5;
+      const y = (ev.clientY - heroBounds.top) / heroBounds.height - 0.5;
+      heroImg.style.transform = `translate3d(${x * 6}px, ${y * 6}px, 0) scale(1.04)`;
+    });
+    heroBg.addEventListener('pointerleave', () => { heroImg.style.transform = 'translate3d(0,0,0) scale(1.02)'; });
+
+    // --- Product gallery modal/carousel ---
+    const productCards = Array.from(document.querySelectorAll('.product-card'));
+    const modal = document.getElementById('gallery-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCaption = document.getElementById('modal-caption');
+    const indicatorsEl = document.getElementById('carousel-indicators');
+    const navLeft = document.getElementById('nav-left');
+    const navRight = document.getElementById('nav-right');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const modalClose = document.getElementById('modal-close');
+    const enquireModal = document.getElementById('enquire-now-modal');
+
+    let currentGallery = [];
+    let currentIndex = 0;
+    let lastFocusedElement = null;
+
+    function openGallery(productCard){
+      lastFocusedElement = document.activeElement;
+      const images = JSON.parse(productCard.dataset.images || '[]');
+      const name = productCard.dataset.name || 'Gallery';
+      if(!images || images.length === 0) return;
+      currentGallery = images.slice();
+      currentIndex = 0;
+      modalTitle.textContent = name;
+      modalCaption.textContent = productCard.querySelector('.product-subtitle')?.textContent || 'Gallery';
+      buildIndicators(currentGallery.length);
+      showImage(currentIndex);
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      // focus close for accessibility
+      modalClose.focus();
+    }
+
+    function closeGallery(){
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      indicatorsEl.innerHTML = '';
+      currentGallery = [];
+      if(lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    function showImage(index){
+      if(!currentGallery || currentGallery.length === 0) return;
+      currentIndex = (index + currentGallery.length) % currentGallery.length;
+      modalImage.src = currentGallery[currentIndex];
+      modalImage.alt = modalTitle.textContent + ' — image ' + (currentIndex + 1);
+      // update indicators
+      Array.from(indicatorsEl.children).forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+    }
+
+    function buildIndicators(count){
+      indicatorsEl.innerHTML = '';
+      for(let i=0;i<count;i++){
+        const dot = document.createElement('button');
+        dot.className = 'indicator';
+        dot.setAttribute('aria-label', 'Go to image ' + (i+1));
+        dot.addEventListener('click', () => { showImage(i); });
+        indicatorsEl.appendChild(dot);
+      }
+    }
+
+    // wired controls
+    navLeft.addEventListener('click', () => showImage(currentIndex - 1));
+    navRight.addEventListener('click', () => showImage(currentIndex + 1));
+    prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+    modalClose.addEventListener('click', closeGallery);
+
+    // ESC to close, arrows to navigate
+    document.addEventListener('keydown', (e) => {
+      if(modal.classList.contains('active')) {
+        if(e.key === 'Escape') closeGallery();
+        if(e.key === 'ArrowLeft') showImage(currentIndex - 1);
+        if(e.key === 'ArrowRight') showImage(currentIndex + 1);
+      }
+    });
+
+    // click outside to close (only if clicking modal backdrop)
+    modal.addEventListener('mousedown', (ev) => {
+      if(ev.target === modal) closeGallery();
+    });
+
+    // enable swipe (basic)
+    let touchStartX = 0;
+    let touchEndX = 0;
+    modalImage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+    modalImage.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if(touchEndX - touchStartX > 60) showImage(currentIndex - 1);
+      else if(touchStartX - touchEndX > 60) showImage(currentIndex + 1);
+    }, {passive:true});
+
+    // open gallery on product image click / key activation
+    productCards.forEach(card => {
+      const clickable = card.querySelector('.product-image');
+      clickable.addEventListener('click', () => openGallery(card));
+      clickable.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGallery(card); }
+      });
+    });
+
+    // make sure modal images load nicely (fade)
+    modalImage.addEventListener('load', () => {
+      modalImage.style.transform = 'scale(1.01)';
+      setTimeout(() => { modalImage.style.transform = 'scale(1)'; }, 80);
+    });
+
+    // Trap focus in modal (simple)
+    modal.addEventListener('keydown', (e) => {
+      if(e.key === 'Tab' && modal.classList.contains('active')) {
+        const focusable = modal.querySelectorAll('button, [href], input, textarea, [tabindex]:not([tabindex="-1"])');
+        if(focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if(e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // make fade-in-up elements begin checked when loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => { document.querySelectorAll('.fade-in-up').forEach(el => el.classList.add('visible')); }, 120);
+    });
+
+    // small accessibility: clicking "Enquire" in modal brings to contact section
+    enquireModal.addEventListener('click', () => closeGallery());
+
+    // Performance: preload gallery images when user hovers product (progressive)
+    productCards.forEach(card => {
+      const imgs = JSON.parse(card.dataset.images || '[]');
+      let preloaded = false;
+      card.addEventListener('pointerenter', () => {
+        if(preloaded) return;
+        imgs.forEach(src => {
+          const im = new Image();
+          im.src = src;
+        });
+        preloaded = true;
+      }, {passive:true});
+    });
+  </script>
+</body>
+</html>
